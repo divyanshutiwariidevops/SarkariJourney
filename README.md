@@ -217,7 +217,11 @@ npm run build
 npm run preview
 ```
 
-`npm run build` writes static files to `dist/`. `npm run preview` serves that folder so you can check the production build. Host `dist/` on any static host. Progress still stays in each visitor’s browser; the host does not store checks.
+`npm run build` writes static files to `dist/`. `npm run preview` serves that folder so you can check the production build. Progress still stays in each visitor’s browser; the host does not store checks.
+
+The build also copies `index.html` into `dist/english/`, `dist/reasoning/`, and `dist/gk/`. A refresh on those routes then has a real file to load. `render.yaml` rewrites every other path to `/index.html` for a Render static site.
+
+On an existing Render service, open **Redirects/Rewrites** and add a rewrite from `/*` to `/index.html`. A redirect would change the address bar. A rewrite keeps `/english` and still serves the app. Redeploy after that rule is saved.
 
 ## Project layout
 
